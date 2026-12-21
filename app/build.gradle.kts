@@ -6,8 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersionName = "1.0.1"
-val appVersionCode = 10001
+val appVersionName = "1.0.2"
+val appVersionCode = 10002
 
 val keystoreProps = Properties()
 val keystorePropsFile = rootProject.file("keystore.properties")
@@ -35,8 +35,11 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
+    }
+
+    androidResources {
         // Only package English strings — skips 80+ unused locales from AndroidX/Compose
-        resourceConfigurations += listOf("en")
+        localeFilters += listOf("en")
     }
 
     signingConfigs {
