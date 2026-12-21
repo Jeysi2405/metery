@@ -6,8 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersionName = "1.0.3"
-val appVersionCode = 10003
+val appVersionName = "1.0.4"
+val appVersionCode = 10004
 
 val keystoreProps = Properties()
 val keystorePropsFile = rootProject.file("keystore.properties")
