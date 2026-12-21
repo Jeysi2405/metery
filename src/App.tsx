@@ -150,7 +150,7 @@ export default function App() {
     { key: 'overview', label: 'Overview', icon: Gauge },
     { key: 'rates', label: 'Rates', icon: Sliders },
     { key: 'appliances', label: 'Appliances', icon: PlugZap },
-    { key: 'meters', label: 'Meters', icon: Settings2 },
+    { key: 'meters', label: 'Settings', icon: Settings2 },
   ];
 
   return (

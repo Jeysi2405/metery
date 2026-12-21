@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Download, Droplets, Plus, RotateCcw, Trash2, Upload, Zap } from 'lucide-react';
 import type { AppBackupPayload, Meter, ProviderSlug, UtilityType } from '../types/utility.ts';
+import { AppUpdatesCard } from './AppUpdatesCard.tsx';
 
 interface MetersSettingsViewProps {
   meters: Meter[];
@@ -280,6 +281,9 @@ export function MetersSettingsView({
 
         {importStatus && <p className="mt-3 text-xs text-emerald-400">{importStatus}</p>}
       </section>
+
+      {/* In-App Updater */}
+      <AppUpdatesCard />
     </div>
   );
 }
