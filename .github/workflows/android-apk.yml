@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Native Android APK
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: metery-apk-${{ github.ref }}
+  group: metery-native-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -14,17 +14,11 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build & Release Signed APK
+    name: Build & Release Signed Native APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'npm'
 
       - name: Setup Java 21
         uses: actions/setup-java@v5
@@ -34,20 +28,6 @@ jobs:
 
       - name: Setup Gradle (Smart Cache)
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Install dependencies
-        run: npm ci --prefer-offline --no-audit --no-fund
-
-      - name: Verify (Typecheck + Billing)
-        run: npm run verify
-
-      - name: Build web assets & zip OTA bundle
-        run: |
-          npm run build
-          (cd dist && zip -qr ../metery-web.zip .)
-
-      - name: Sync Android assets
-        run: npx cap sync android
 
       - name: Decode release keystore
         env:
@@ -64,8 +44,8 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          chmod +x android/gradlew
-          ./android/gradlew -p android assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease --build-cache --parallel
+          chmod +x gradlew
+          ./gradlew assembleRelease --build-cache --parallel
 
       - name: Clean up keystore
         if: always()
@@ -77,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          APK_FILE=$(ls android/app/build/outputs/apk/release/metery-v*.apk | head -n 1)
-          gh release create "$TAG" "$APK_FILE" metery-web.zip \
+          APK_FILE=$(ls app/build/outputs/apk/release/metery-v*.apk | head -n 1)
+          gh release create "$TAG" "$APK_FILE" \
             --title "Metery ${TAG}" \
-            --generate-notes || gh release upload "$TAG" "$APK_FILE" metery-web.zip --clobber
+            --generate-notes || gh release upload "$TAG" "$APK_FILE" --clobber

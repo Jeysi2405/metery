@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class io.github.jeysi2405.metery.data.** { *; }
+-dontwarn java.lang.invoke.StringConcatFactory
