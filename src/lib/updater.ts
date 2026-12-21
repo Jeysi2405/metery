@@ -12,9 +12,15 @@ export interface DownloadProgressEvent {
 }
 
 interface AppUpdaterNative {
+  getOtaVersion(): Promise<{ version: string | null; path: string | null }>;
+  resetOta(): Promise<void>;
   canInstallPackages(): Promise<{ allowed: boolean }>;
   openInstallPermissionSettings(): Promise<void>;
   cancelDownload(): Promise<void>;
+  downloadAndApplyOta(options: {
+    url: string;
+    version: string;
+  }): Promise<{ applied: boolean; version: string }>;
   downloadAndInstall(options: {
     url: string;
     fileName?: string;
@@ -54,6 +60,8 @@ export type UpdateCheckResult =
       apkUrl: string | null;
       apkName: string | null;
       apkSizeBytes: number | null;
+      otaUrl: string | null;
+      otaSizeBytes: number | null;
     }
   | {
       status: 'up_to_date';
@@ -84,7 +92,7 @@ export function isAndroidNative(): boolean {
 }
 
 export function normalizeVersion(raw: string): string {
-  return raw.trim().replace(/^v/i, '');
+  return raw.trim().replace(/^(ota-)?v/i, '');
 }
 
 /**
@@ -141,6 +149,9 @@ export async function checkForAppUpdate(
     if (compareVersions(latestVersion, currentNorm) > 0) {
       const apkAsset =
         release.assets?.find((a) => a.name.toLowerCase().endsWith('.apk')) ?? null;
+      const otaAsset =
+        release.assets?.find((a) => a.name.toLowerCase().endsWith('.zip') && a.name.toLowerCase().includes('web')) ??
+        null;
       return {
         status: 'update_available',
         currentVersion: currentNorm,
@@ -152,6 +163,8 @@ export async function checkForAppUpdate(
         apkUrl: apkAsset?.browser_download_url ?? null,
         apkName: apkAsset?.name ?? null,
         apkSizeBytes: apkAsset?.size ?? null,
+        otaUrl: otaAsset?.browser_download_url ?? null,
+        otaSizeBytes: otaAsset?.size ?? null,
       };
     }
 

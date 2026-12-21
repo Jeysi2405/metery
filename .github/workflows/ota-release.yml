@@ -1,0 +1,49 @@
+name: Publish Instant OTA Update
+
+on:
+  push:
+    tags: ['ota-v*']
+  workflow_dispatch:
+
+concurrency:
+  group: metery-ota-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish-ota:
+    name: Build & Publish OTA Bundle (~15s)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Verify (Typecheck + Billing)
+        run: npm run verify
+
+      - name: Build & zip web bundle
+        run: |
+          npm run build
+          (cd dist && zip -qr ../metery-web.zip .)
+
+      - name: Publish OTA GitHub Release
+        if: startsWith(github.ref, 'refs/tags/ota-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#ota-}"
+          gh release create "$TAG" metery-web.zip \
+            --title "Metery ${VER} (Instant OTA)" \
+            --generate-notes || gh release upload "$TAG" metery-web.zip --clobber
