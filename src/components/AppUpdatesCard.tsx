@@ -6,7 +6,6 @@ import {
   ExternalLink,
   RefreshCw,
   Smartphone,
-  Globe,
 } from 'lucide-react';
 import {
   GITHUB_ACTIONS_URL,
@@ -59,16 +58,12 @@ export function AppUpdatesCard() {
           <div className="flex items-center gap-2">
             <h3 className="text-sm font-semibold text-zinc-100">App Updates</h3>
             <span className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-300 tabular-nums">
-              {isAndroid ? (
-                <Smartphone className="h-2.5 w-2.5 text-emerald-400" />
-              ) : (
-                <Globe className="h-2.5 w-2.5 text-zinc-400" />
-              )}
+              <Smartphone className="h-2.5 w-2.5 text-cyan-400" />
               v{version}
             </span>
           </div>
           <p className="mt-1 text-xs text-zinc-500">
-            Checks GitHub Releases for newer {isAndroid ? 'Android APK builds' : 'Metery versions'}.
+            Checks GitHub Releases for newer Android APK builds.
             {' · '}
             Last checked: <span className="text-zinc-400">{formatLastChecked(lastChecked)}</span>
           </p>
