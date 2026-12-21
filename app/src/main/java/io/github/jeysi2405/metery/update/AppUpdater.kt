@@ -30,6 +30,7 @@ sealed class UpdateStatus {
         val apkSizeBytes: Long
     ) : UpdateStatus()
     data class Downloading(val progress: Int, val downloaded: Long, val total: Long) : UpdateStatus()
+    data class Installing(val modeLabel: String) : UpdateStatus()
     data object NeedsPermission : UpdateStatus()
     data class Error(val message: String) : UpdateStatus()
 }
@@ -125,7 +126,8 @@ object AppUpdater {
         context: Context,
         apkUrl: String,
         fileName: String,
-        onProgress: (progress: Int, downloaded: Long, total: Long) -> Unit
+        onProgress: (progress: Int, downloaded: Long, total: Long) -> Unit,
+        onInstalling: (modeLabel: String) -> Unit = {}
     ): Result<Unit> = withContext(Dispatchers.IO) {
         var conn: HttpURLConnection? = null
         try {
@@ -179,6 +181,25 @@ object AppUpdater {
                 }
             }
 
+            val mode = SilentInstaller.detectMode(context)
+            when (mode) {
+                InstallMode.DEVICE_OWNER -> {
+                    withContext(Dispatchers.Main) { onInstalling(mode.label) }
+                    val res = SilentInstaller.installViaDeviceOwner(context, apkFile)
+                    if (res.isSuccess) return@withContext res
+                }
+                InstallMode.SHIZUKU -> {
+                    withContext(Dispatchers.Main) { onInstalling(mode.label) }
+                    val res = SilentInstaller.installViaShizuku(context, apkFile)
+                    if (res.isSuccess) return@withContext res
+                }
+                else -> Unit
+            }
+
+            // Fallback: standard Android PackageInstaller prompt
+            if (!canInstallPackages(context)) {
+                return@withContext Result.failure(Exception("Allow unknown apps permission or enable Shizuku/Device Owner."))
+            }
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apkFile)
             val intent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "application/vnd.android.package-archive")

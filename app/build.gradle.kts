@@ -6,8 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersionName = "1.0.2"
-val appVersionCode = 10002
+val appVersionName = "1.0.3"
+val appVersionCode = 10003
 
 val keystoreProps = Properties()
 val keystorePropsFile = rootProject.file("keystore.properties")
@@ -109,4 +109,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+
+    // Shizuku for silent APK self-updates without install prompts
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 }

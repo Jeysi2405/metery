@@ -43,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,8 +76,11 @@ import io.github.jeysi2405.metery.ui.theme.TextPrimary
 import io.github.jeysi2405.metery.ui.theme.TextSecondary
 import io.github.jeysi2405.metery.ui.theme.WaterCyan
 import io.github.jeysi2405.metery.update.AppUpdater
+import io.github.jeysi2405.metery.update.InstallMode
+import io.github.jeysi2405.metery.update.SilentInstaller
 import io.github.jeysi2405.metery.update.UpdateStatus
 import kotlinx.coroutines.launch
+import rikka.shizuku.Shizuku
 
 @Composable
 fun SettingsScreen(
@@ -92,6 +96,25 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     var updateStatus by remember { mutableStateOf<UpdateStatus>(UpdateStatus.Idle) }
     var availableCache by remember { mutableStateOf<UpdateStatus.Available?>(null) }
+    var installMode by remember { mutableStateOf(SilentInstaller.detectMode(context)) }
+
+    DisposableEffect(Unit) {
+        val listener = Shizuku.OnRequestPermissionResultListener { _, _ ->
+            installMode = SilentInstaller.detectMode(context)
+        }
+        try {
+            Shizuku.addRequestPermissionResultListener(listener)
+        } catch (_: Throwable) {
+            // Shizuku not installed / unavailable
+        }
+        onDispose {
+            try {
+                Shizuku.removeRequestPermissionResultListener(listener)
+            } catch (_: Throwable) {
+                // Ignore
+            }
+        }
+    }
 
     var showAddMeter by remember { mutableStateOf(false) }
     var mLabel by remember { mutableStateOf("") }
@@ -131,12 +154,13 @@ fun SettingsScreen(
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
                             }
-                            Text("Native Android · GitHub Releases", color = TextMuted, fontSize = 11.sp)
+                            Text("Native Android · ${installMode.label}", color = TextMuted, fontSize = 11.sp)
                         }
                         OutlinedButton(
-                            enabled = updateStatus !is UpdateStatus.Checking && updateStatus !is UpdateStatus.Downloading,
+                            enabled = updateStatus !is UpdateStatus.Checking && updateStatus !is UpdateStatus.Downloading && updateStatus !is UpdateStatus.Installing,
                             onClick = {
                                 scope.launch {
+                                    installMode = SilentInstaller.detectMode(context)
                                     updateStatus = UpdateStatus.Checking
                                     val res = AppUpdater.checkLatestRelease(BuildConfig.VERSION_NAME)
                                     if (res is UpdateStatus.Available) availableCache = res
@@ -186,14 +210,24 @@ fun SettingsScreen(
                                     }
                                     Button(
                                         onClick = {
-                                            if (!AppUpdater.canInstallPackages(context)) {
+                                            installMode = SilentInstaller.detectMode(context)
+                                            val canSilent = installMode == InstallMode.DEVICE_OWNER || installMode == InstallMode.SHIZUKU
+                                            if (!canSilent && !AppUpdater.canInstallPackages(context)) {
                                                 updateStatus = UpdateStatus.NeedsPermission
                                             } else {
                                                 scope.launch {
                                                     updateStatus = UpdateStatus.Downloading(0, 0, st.apkSizeBytes)
-                                                    val r = AppUpdater.downloadAndInstall(context, st.apkUrl, st.apkName) { pct, dl, tot ->
-                                                        updateStatus = UpdateStatus.Downloading(pct, dl, tot)
-                                                    }
+                                                    val r = AppUpdater.downloadAndInstall(
+                                                        context = context,
+                                                        apkUrl = st.apkUrl,
+                                                        fileName = st.apkName,
+                                                        onProgress = { pct, dl, tot ->
+                                                            updateStatus = UpdateStatus.Downloading(pct, dl, tot)
+                                                        },
+                                                        onInstalling = { modeLabel ->
+                                                            updateStatus = UpdateStatus.Installing(modeLabel)
+                                                        }
+                                                    )
                                                     updateStatus = if (r.isSuccess) UpdateStatus.Idle else UpdateStatus.Error(r.exceptionOrNull()?.message ?: "Install failed.")
                                                 }
                                             }
@@ -230,6 +264,16 @@ fun SettingsScreen(
                                 )
                             }
                         }
+                        is UpdateStatus.Installing -> {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(WaterCyan.copy(alpha = 0.12f)).padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = WaterCyan)
+                                Spacer(Modifier.width(10.dp))
+                                Text("Installing silently (${st.modeLabel})…", color = TextPrimary, fontSize = 12.sp)
+                            }
+                        }
                         is UpdateStatus.NeedsPermission -> {
                             Row(
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(ElectricAmber.copy(alpha = 0.12f)).padding(12.dp),
@@ -263,6 +307,26 @@ fun SettingsScreen(
                             }
                         }
                         UpdateStatus.Idle, UpdateStatus.Checking -> Unit
+                    }
+
+                    if (installMode == InstallMode.SHIZUKU_NEEDS_PERMISSION) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(WaterCyan.copy(alpha = 0.10f)).padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("Grant Shizuku for silent updates (no install prompt).", color = TextSecondary, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                            Spacer(Modifier.width(8.dp))
+                            Button(
+                                onClick = { SilentInstaller.requestShizukuPermission() },
+                                colors = ButtonDefaults.buttonColors(containerColor = WaterCyan, contentColor = BgDark),
+                                shape = RoundedCornerShape(8.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                modifier = Modifier.height(32.dp)
+                            ) {
+                                Text("Grant", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
                     }
                 }
             }
