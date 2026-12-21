@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: '/metery/',
+  // Relative base works identically on GitHub Pages (/metery/) and Capacitor Android WebView
+  base: './',
   plugins: [react(), tailwindcss()],
 });
