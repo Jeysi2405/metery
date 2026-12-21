@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, Gauge, Plus, Sliders, PlugZap, Settings2 } from 'lucide-react';
+import { Gauge, Plus, Sliders, PlugZap, Settings2 } from 'lucide-react';
 import { AppliancesView } from './components/AppliancesView.tsx';
 import { LogReadingModal } from './components/LogReadingModal.tsx';
 import { MetersSettingsView } from './components/MetersSettingsView.tsx';
+import { MeteryLogo } from './components/MeteryLogo.tsx';
 import { OverviewView } from './components/OverviewView.tsx';
 import { RatesView } from './components/RatesView.tsx';
 import { computeCycleMetrics } from './lib/billing.ts';
@@ -146,7 +147,7 @@ export default function App() {
     setRateSchedules(data.rateSchedules);
   }
 
-  const navItems: { key: TabKey; label: string; icon: typeof Activity }[] = [
+  const navItems: { key: TabKey; label: string; icon: typeof Gauge }[] = [
     { key: 'overview', label: 'Overview', icon: Gauge },
     { key: 'rates', label: 'Rates', icon: Sliders },
     { key: 'appliances', label: 'Appliances', icon: PlugZap },
@@ -156,18 +157,19 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-[#09090b] text-zinc-100">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-6">
+      <header
+        className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-6">
             <button
               type="button"
               onClick={() => setTab('overview')}
-              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-50"
+              className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-50"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900">
-                <Activity className="h-3.5 w-3.5 text-emerald-400" />
-              </span>
-              Metery
+              <MeteryLogo size={26} />
+              <span>Metery</span>
             </button>
 
             <nav className="hidden items-center gap-1 md:flex">
@@ -197,7 +199,7 @@ export default function App() {
             type="button"
             disabled={meters.length === 0}
             onClick={() => openLogModal()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             Log reading
@@ -206,7 +208,10 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-6 md:pb-12">
+      <main
+        className="mx-auto max-w-5xl px-4 pt-4 sm:px-6 sm:pt-6 md:pb-12"
+        style={{ paddingBottom: 'calc(5.25rem + env(safe-area-inset-bottom, 0px))' }}
+      >
         {loading ? (
           <div className="flex h-60 items-center justify-center text-xs text-zinc-500">
             Loading local data…
@@ -245,7 +250,10 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800/80 bg-[#09090b]/95 backdrop-blur-md md:hidden">
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800/80 bg-[#09090b]/95 backdrop-blur-md md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
         <div className="grid grid-cols-4 px-2 py-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -259,7 +267,7 @@ export default function App() {
                   active ? 'text-zinc-50' : 'text-zinc-500'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${active ? 'text-emerald-400' : ''}`} />
+                <Icon className={`h-4 w-4 ${active ? 'text-cyan-400' : ''}`} />
                 {item.label}
               </button>
             );

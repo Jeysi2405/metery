@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#111114" stroke="#27272a" stroke-width="2"/>
-  <path d="M18 44a14 14 0 1 1 28 0" stroke="#3f3f46" stroke-width="4" stroke-linecap="round"/>
-  <path d="M18 44a14 14 0 0 1 23.9-9.9" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="32" cy="40" r="3.5" fill="#f4f4f5"/>
-  <path d="M32 40L40 28" stroke="#f4f4f5" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#000000"/>
+  <!-- Outer dual meter gauge arc: Amber (electric) -> Cyan (water) -->
+  <path d="M 28.6 92.4 A 46 46 0 0 1 60 18.2" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 68 18.2 A 46 46 0 0 1 99.4 92.4" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+  <!-- Subtle bottom dial ticks -->
+  <circle cx="40" cy="100" r="3" fill="#27272A"/>
+  <circle cx="64" cy="106" r="3" fill="#3F3F46"/>
+  <circle cx="88" cy="100" r="3" fill="#27272A"/>
+  <!-- Electric lightning bolt (left) -->
+  <path d="M 55 43 L 39 67 H 50 L 46 86 L 62 61 H 51 L 55 43 Z" fill="#FBBF24"/>
+  <!-- Water droplet (right) -->
+  <path d="M 79 44 C 79 44 92 61.5 92 71.5 C 92 78.96 86.18 85 79 85 C 71.82 85 66 78.96 66 71.5 C 66 61.5 79 44 79 44 Z" fill="#22D3EE"/>
 </svg>
