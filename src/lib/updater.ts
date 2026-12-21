@@ -1,9 +1,31 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 
 export const GITHUB_REPO = 'Jeysi2405/metery';
 export const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const GITHUB_RELEASES_URL = `https://github.com/${GITHUB_REPO}/releases`;
 export const GITHUB_ACTIONS_URL = `https://github.com/${GITHUB_REPO}/actions`;
+
+export interface DownloadProgressEvent {
+  progress: number;
+  downloadedBytes: number;
+  totalBytes: number;
+}
+
+interface AppUpdaterNative {
+  canInstallPackages(): Promise<{ allowed: boolean }>;
+  openInstallPermissionSettings(): Promise<void>;
+  cancelDownload(): Promise<void>;
+  downloadAndInstall(options: {
+    url: string;
+    fileName?: string;
+  }): Promise<{ started?: boolean; needsPermission?: boolean; filePath?: string }>;
+  addListener(
+    eventName: 'downloadProgress',
+    listenerFunc: (event: DownloadProgressEvent) => void,
+  ): Promise<PluginListenerHandle>;
+}
+
+export const AppUpdater = registerPlugin<AppUpdaterNative>('AppUpdater');
 
 export interface ReleaseAsset {
   name: string;

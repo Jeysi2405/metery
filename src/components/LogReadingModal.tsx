@@ -144,9 +144,13 @@ export function LogReadingModal({
     >
       <div
         className="w-full max-w-md overflow-hidden rounded-t-2xl border border-zinc-800 bg-[#111114] shadow-2xl sm:rounded-2xl"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4">
+        <div className="flex justify-center pt-2.5 sm:hidden">
+          <span className="h-1 w-9 rounded-full bg-zinc-700" />
+        </div>
+        <div className="flex items-center justify-between border-b border-zinc-800/80 px-5 py-3.5 sm:py-4">
           <h2 className="text-sm font-semibold text-zinc-100">Log Weekly Reading</h2>
           <button
             type="button"
