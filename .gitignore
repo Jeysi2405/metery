@@ -4,3 +4,8 @@ dist
 *.local
 .env
 .env.*
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+

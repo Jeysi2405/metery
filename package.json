@@ -1,7 +1,7 @@
 {
   "name": "metery",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:billing": "node --experimental-strip-types scripts/verify-billing.ts",
     "android:sync": "npm run build && npx cap sync android",
-    "android:build": "npm run android:sync && ./android/gradlew -p android assembleDebug"
+    "android:build": "npm run android:sync && ./android/gradlew -p android assembleDebug",
+    "android:release": "npm run android:sync && ./android/gradlew -p android assembleRelease"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
