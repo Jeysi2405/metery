@@ -1,0 +1,17 @@
+{
+  "name": "Metery — Utility Meter Tracker",
+  "short_name": "Metery",
+  "description": "Minimal, local-first electric & water meter tracker for Philippine households.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
