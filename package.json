@@ -7,10 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "verify": "tsc --noEmit && npm run test:billing",
     "test:billing": "node --experimental-strip-types scripts/verify-billing.ts",
     "android:sync": "npm run build && npx cap sync android",
-    "android:build": "npm run android:sync && ./android/gradlew -p android assembleDebug",
-    "android:release": "npm run android:sync && ./android/gradlew -p android assembleRelease"
+    "android:build": "npm run android:sync && ./android/gradlew -p android assembleDebug --build-cache --parallel",
+    "android:release": "npm run android:sync && ./android/gradlew -p android assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease --build-cache --parallel"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

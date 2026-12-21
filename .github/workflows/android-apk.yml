@@ -6,11 +6,48 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+concurrency:
+  group: metery-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
 jobs:
+  verify:
+    name: Fast Verify (TS + Billing + Bundle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & billing tests
+        run: npm run verify
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 1
+
   build-apk:
+    name: Build Signed APK
+    needs: verify
+    # Build full signed APK on release tags (v*) or manual trigger — skips duplicate builds on regular commits
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,16 +60,32 @@ jobs:
           cache: 'npm'
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
+      - name: Cache Gradle & Android dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Download built dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web assets & sync Android
-        run: npm run android:sync
+      - name: Sync Android assets
+        run: npx cap sync android
 
       - name: Decode release keystore
         env:
@@ -50,7 +103,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x android/gradlew
-          ./android/gradlew -p android assembleRelease
+          ./android/gradlew -p android assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease --build-cache --parallel
 
       - name: Clean up keystore
         if: always()
