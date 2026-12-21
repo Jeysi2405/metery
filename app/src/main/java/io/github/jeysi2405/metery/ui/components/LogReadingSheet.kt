@@ -1,5 +1,7 @@
 package io.github.jeysi2405.metery.ui.components
 
+import io.github.jeysi2405.metery.ui.components.MeteryIcons
+
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,11 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.ElectricBolt
-import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -167,7 +165,7 @@ fun LogReadingSheet(
                         label = { Text(m.label, fontSize = 12.sp) },
                         leadingIcon = {
                             Icon(
-                                if (isWater) Icons.Rounded.WaterDrop else Icons.Rounded.ElectricBolt,
+                                if (isWater) MeteryIcons.WaterDrop else MeteryIcons.ElectricBolt,
                                 contentDescription = null,
                                 tint = if (isWater) WaterCyan else ElectricAmber,
                                 modifier = Modifier.size(16.dp)
@@ -272,7 +270,7 @@ fun LogReadingSheet(
                     border = BorderStroke(1.dp, BorderSubtle),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp), tint = TextPrimary)
+                    Icon(MeteryIcons.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp), tint = TextPrimary)
                     Spacer(Modifier.width(6.dp))
                     Text("Camera", color = TextPrimary, fontSize = 12.sp)
                 }
@@ -282,7 +280,7 @@ fun LogReadingSheet(
                     border = BorderStroke(1.dp, BorderSubtle),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp), tint = TextPrimary)
+                    Icon(MeteryIcons.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp), tint = TextPrimary)
                     Spacer(Modifier.width(6.dp))
                     Text("Gallery", color = TextPrimary, fontSize = 12.sp)
                 }

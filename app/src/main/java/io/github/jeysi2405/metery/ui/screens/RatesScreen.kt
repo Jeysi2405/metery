@@ -1,5 +1,7 @@
 package io.github.jeysi2405.metery.ui.screens
 
+import io.github.jeysi2405.metery.ui.components.MeteryIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -19,9 +21,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -153,7 +154,7 @@ fun RatesScreen(
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier.height(30.dp)
                     ) {
-                        Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(14.dp), tint = TextSecondary)
+                        Icon(MeteryIcons.RestartAlt, contentDescription = null, modifier = Modifier.size(14.dp), tint = TextSecondary)
                         Spacer(Modifier.width(4.dp))
                         Text("Reset", fontSize = 11.sp, color = TextSecondary)
                     }
@@ -302,7 +303,7 @@ fun RatesScreen(
                             Text("Edit tariff rates & charges", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             Text("Match exact values from your printed bill", color = TextMuted, fontSize = 11.sp)
                         }
-                        Icon(if (showEditor) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null, tint = TextMuted)
+                        Icon(if (showEditor) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, contentDescription = null, tint = TextMuted)
                     }
 
                     AnimatedVisibility(visible = showEditor) {

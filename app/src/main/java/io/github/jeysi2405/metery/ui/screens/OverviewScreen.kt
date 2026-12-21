@@ -1,5 +1,7 @@
 package io.github.jeysi2405.metery.ui.screens
 
+import io.github.jeysi2405.metery.ui.components.MeteryIcons
+
 import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -23,15 +25,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.ElectricBolt
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.TrendingDown
-import androidx.compose.material.icons.rounded.TrendingUp
-import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -104,7 +101,7 @@ fun OverviewScreen(
                     modifier = Modifier.padding(28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(Icons.Rounded.ElectricBolt, contentDescription = null, tint = TextMuted, modifier = Modifier.size(36.dp))
+                    Icon(MeteryIcons.ElectricBolt, contentDescription = null, tint = TextMuted, modifier = Modifier.size(36.dp))
                     Spacer(Modifier.height(12.dp))
                     Text("No meters yet", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                     Spacer(Modifier.height(4.dp))
@@ -202,7 +199,7 @@ fun OverviewScreen(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = SpikeRose, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Warning, contentDescription = null, tint = SpikeRose, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
                         "${meter.label} daily usage jumped +${pct.toInt()}% vs. last interval." +
@@ -253,7 +250,7 @@ private fun SummaryPill(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            if (isWater) Icons.Rounded.WaterDrop else Icons.Rounded.ElectricBolt,
+            if (isWater) MeteryIcons.WaterDrop else MeteryIcons.ElectricBolt,
             contentDescription = null,
             tint = accent,
             modifier = Modifier.size(16.dp)
@@ -310,7 +307,7 @@ private fun MeterCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            if (isElectric) Icons.Rounded.ElectricBolt else Icons.Rounded.WaterDrop,
+                            if (isElectric) MeteryIcons.ElectricBolt else MeteryIcons.WaterDrop,
                             contentDescription = null,
                             tint = accent,
                             modifier = Modifier.size(19.dp)
@@ -344,7 +341,7 @@ private fun MeterCard(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                     modifier = Modifier.height(34.dp)
                 ) {
-                    Icon(Icons.Rounded.CameraAlt, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
+                    Icon(MeteryIcons.CameraAlt, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(4.dp))
                     Text("Log", color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
@@ -401,7 +398,7 @@ private fun MeterCard(
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        if (metrics.weeklyDeltaPct > 0) Icons.Rounded.TrendingUp else Icons.Rounded.TrendingDown,
+                                        if (metrics.weeklyDeltaPct > 0) MeteryIcons.TrendingUp else MeteryIcons.TrendingDown,
                                         contentDescription = null,
                                         tint = tColor,
                                         modifier = Modifier.size(14.dp)
@@ -484,7 +481,7 @@ private fun MeterCard(
             ) {
                 Text("History (${readings.size})", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Icon(
-                    if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                    if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                     contentDescription = null,
                     tint = TextMuted,
                     modifier = Modifier.size(18.dp)
@@ -540,7 +537,7 @@ private fun MeterCard(
                                 }
                             }
                             IconButton(onClick = { onDeleteReading(r) }, modifier = Modifier.size(32.dp)) {
-                                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete", tint = TextMuted, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = TextMuted, modifier = Modifier.size(16.dp))
                             }
                         }
                     }

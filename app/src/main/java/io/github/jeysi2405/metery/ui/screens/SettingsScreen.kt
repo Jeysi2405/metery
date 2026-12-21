@@ -1,5 +1,7 @@
 package io.github.jeysi2405.metery.ui.screens
 
+import io.github.jeysi2405.metery.ui.components.MeteryIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -23,14 +25,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.ElectricBolt
-import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Upload
-import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -207,7 +203,7 @@ fun SettingsScreen(
                                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                         modifier = Modifier.height(34.dp)
                                     ) {
-                                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(14.dp))
+                                        Icon(MeteryIcons.Download, contentDescription = null, modifier = Modifier.size(14.dp))
                                         Spacer(Modifier.width(4.dp))
                                         Text("Update", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
@@ -261,7 +257,7 @@ fun SettingsScreen(
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(SpikeRose.copy(alpha = 0.12f)).padding(12.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = SpikeRose, modifier = Modifier.size(16.dp))
+                                Icon(MeteryIcons.ErrorOutline, contentDescription = null, tint = SpikeRose, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(st.message, color = Color(0xFFFECDD3), fontSize = 12.sp)
                             }
@@ -312,7 +308,7 @@ fun SettingsScreen(
                                         modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background((if (isWater) WaterCyan else ElectricAmber).copy(alpha = 0.12f)),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Icon(if (isWater) Icons.Rounded.WaterDrop else Icons.Rounded.ElectricBolt, contentDescription = null, tint = if (isWater) WaterCyan else ElectricAmber, modifier = Modifier.size(17.dp))
+                                        Icon(if (isWater) MeteryIcons.WaterDrop else MeteryIcons.ElectricBolt, contentDescription = null, tint = if (isWater) WaterCyan else ElectricAmber, modifier = Modifier.size(17.dp))
                                     }
                                     Spacer(Modifier.width(10.dp))
                                     Column {
@@ -326,7 +322,7 @@ fun SettingsScreen(
                                     }
                                 }
                                 IconButton(onClick = { onDeleteMeter(m.id) }, modifier = Modifier.size(32.dp)) {
-                                    Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete", tint = TextMuted, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = TextMuted, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -447,24 +443,24 @@ fun SettingsScreen(
                     Text("All readings and meter photos stay privately on this device.", color = TextMuted, fontSize = 11.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(onClick = onExportJson, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, BorderSubtle), modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextPrimary)
+                            Icon(MeteryIcons.Download, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextPrimary)
                             Spacer(Modifier.width(5.dp))
                             Text("Export", color = TextPrimary, fontSize = 12.sp)
                         }
                         OutlinedButton(onClick = onImportJson, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, BorderSubtle), modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Rounded.Upload, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextPrimary)
+                            Icon(MeteryIcons.Upload, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextPrimary)
                             Spacer(Modifier.width(5.dp))
                             Text("Import", color = TextPrimary, fontSize = 12.sp)
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(onClick = onResetDemo, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, BorderDark), modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextSecondary)
+                            Icon(MeteryIcons.RestartAlt, contentDescription = null, modifier = Modifier.size(15.dp), tint = TextSecondary)
                             Spacer(Modifier.width(5.dp))
                             Text("Sample data", color = TextSecondary, fontSize = 12.sp)
                         }
                         OutlinedButton(onClick = onClearAll, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, SpikeRose.copy(alpha = 0.3f)), modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(15.dp), tint = SpikeRose)
+                            Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = SpikeRose)
                             Spacer(Modifier.width(5.dp))
                             Text("Clear all", color = SpikeRose, fontSize = 12.sp)
                         }

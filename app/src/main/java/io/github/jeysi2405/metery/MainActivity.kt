@@ -1,5 +1,7 @@
 package io.github.jeysi2405.metery
 
+import io.github.jeysi2405.metery.ui.components.MeteryIcons
+
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.widget.Toast
@@ -24,10 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ElectricBolt
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -69,9 +68,9 @@ import io.github.jeysi2405.metery.ui.theme.TextPrimary
 import io.github.jeysi2405.metery.ui.theme.WaterCyan
 
 enum class NavTab(val label: String, val icon: ImageVector) {
-    OVERVIEW("Overview", Icons.Rounded.Speed),
-    RATES("Rates", Icons.Rounded.Tune),
-    APPLIANCES("Appliances", Icons.Rounded.ElectricBolt),
+    OVERVIEW("Overview", MeteryIcons.Speed),
+    RATES("Rates", MeteryIcons.Tune),
+    APPLIANCES("Appliances", MeteryIcons.ElectricBolt),
     SETTINGS("Settings", Icons.Rounded.Settings)
 }
 

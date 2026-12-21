@@ -22,7 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -245,7 +245,7 @@ fun AppliancesScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(BillingEngine.formatPhp(cost), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
                             IconButton(onClick = { onDeleteAppliance(appliance.id) }, modifier = Modifier.size(32.dp)) {
-                                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Remove", tint = TextMuted, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.Delete, contentDescription = "Remove", tint = TextMuted, modifier = Modifier.size(16.dp))
                             }
                         }
                     }

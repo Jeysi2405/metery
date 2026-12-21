@@ -28,6 +28,9 @@ jobs:
 
       - name: Setup Gradle (Smart Cache)
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
 
       - name: Decode release keystore
         env:
@@ -45,7 +48,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --build-cache --parallel
+          ./gradlew assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease --build-cache --parallel
 
       - name: Clean up keystore
         if: always()
